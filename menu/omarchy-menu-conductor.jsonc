@@ -1,0 +1,18 @@
+{
+  // Conductor entries for the Omarchy menu. install.sh copies each entry into
+  // ~/.config/omarchy/extensions/omarchy-menu.jsonc between the
+  // ">>> artmins96.conductor" and "<<< artmins96.conductor" marker lines, and
+  // uninstall.sh removes exactly that block. The menu's JSONC reader only
+  // strips whole-line comments, so keep comments on their own lines.
+  //
+  // The when/checked conditions read the config file the daemon persists, so
+  // opening the menu never starts Python or talks to the daemon.
+  "conductor": {"icon":"󰓅","label":"Conductor","description":"CPU and memory protection","aliases":["conductor"]},
+  "conductor.panel": {"icon":"󰓅","label":"Conductor: open panel","action":"omarchy-shell shell toggle artmins96.conductor '{}'"},
+  "conductor.protection-off": {"icon":"󰒘","label":"Conductor: turn protection off","description":"Stop every feature and revert all changes","action":"\"$HOME/.local/bin/conductor\" off","when":"! awk '/^\\[/{exit} /^[[:space:]]*enabled[[:space:]]*=[[:space:]]*false/{f=1} END{exit !f}' \"${CONDUCTOR_CONFIG:-$HOME/.config/conductor/config.toml}\" 2>/dev/null"},
+  "conductor.protection-on": {"icon":"󰦞","label":"Conductor: turn protection on","action":"\"$HOME/.local/bin/conductor\" on","when":"awk '/^\\[/{exit} /^[[:space:]]*enabled[[:space:]]*=[[:space:]]*false/{f=1} END{exit !f}' \"${CONDUCTOR_CONFIG:-$HOME/.config/conductor/config.toml}\" 2>/dev/null"},
+  "conductor.mode": {"icon":"󰘮","label":"Conductor: mode"},
+  "conductor.mode.monitor": {"icon":"󰈈","label":"Monitor","description":"Watch and record only","action":"\"$HOME/.local/bin/conductor\" mode monitor","checked":"grep -qE '^[[:space:]]*mode[[:space:]]*=[[:space:]]*\"monitor\"' \"${CONDUCTOR_CONFIG:-$HOME/.config/conductor/config.toml}\" 2>/dev/null"},
+  "conductor.mode.advise": {"icon":"󰍡","label":"Advise","description":"Suggest changes, never act","action":"\"$HOME/.local/bin/conductor\" mode advise","checked":"grep -qE '^[[:space:]]*mode[[:space:]]*=[[:space:]]*\"advise\"' \"${CONDUCTOR_CONFIG:-$HOME/.config/conductor/config.toml}\" 2>/dev/null"},
+  "conductor.mode.active": {"icon":"󰒘","label":"Active","description":"Act automatically, always reversible","action":"\"$HOME/.local/bin/conductor\" mode active","checked":"grep -qE '^[[:space:]]*mode[[:space:]]*=[[:space:]]*\"active\"' \"${CONDUCTOR_CONFIG:-$HOME/.config/conductor/config.toml}\" 2>/dev/null"}
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "artmins96.conductor",
+  "name": "Conductor",
+  "version": "0.1.0",
+  "author": "artmins96",
+  "license": "MIT",
+  "description": "CPU and memory protection for Omarchy. Shows live load, pressure and temperature from the Conductor daemon, and lets you switch protection on or off, pick Monitor, Advise or Active mode, toggle each feature, undo changes and act on suggestions.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Conductor",
+    "description": "Protection state at a glance with a CPU and temperature sparkline; click for the Conductor panel.",
+    "category": "System",
+    "aliases": [
+      "conductor",
+      "protection",
+      "cpu",
+      "memory",
+      "thermal"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

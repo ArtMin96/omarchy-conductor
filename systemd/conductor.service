@@ -1,0 +1,31 @@
+[Unit]
+Description=Conductor CPU/memory protection for Omarchy
+Documentation=file://%h/.local/share/conductor/app/SPEC.md
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/conductor daemon
+# Belt and braces: revert anything a crashed daemon left behind. It refuses (exit != 0,
+# ignored via '-') while another live daemon holds the instance lock.
+ExecStopPost=-%h/.local/bin/conductor revert --ledger-only
+# 75 = another daemon already holds the instance lock: restarting cannot help.
+RestartPreventExitStatus=75
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+Slice=session.slice
+MemoryMax=256M
+CPUWeight=200
+Nice=0
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+NoNewPrivileges=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=graphical-session.target
